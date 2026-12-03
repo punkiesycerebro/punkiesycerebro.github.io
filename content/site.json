@@ -67,6 +67,15 @@
   ],
   "tienda_jimmy": [
     {
+      "id": "disco-olor-calcitrante",
+      "producto": "Disco — Olor calcitrante (Solo Dolor Recalcitrante)",
+      "descripcion": "Nuevo disco.",
+      "categoria": "Disco",
+      "precio": 20000,
+      "imagen": "",
+      "tallas": []
+    },
+    {
       "id": "disco-humores",
       "producto": "Disco — Humores",
       "descripcion": "",
