@@ -69,11 +69,12 @@
     {
       "id": "disco-olor-calcitrante",
       "producto": "Disco — Olor calcitrante (Solo Dolor Recalcitrante)",
-      "descripcion": "Nuevo disco.",
+      "descripcion": "",
       "categoria": "Disco",
       "precio": 20000,
       "imagen": "media/productos/jimmy-jazz/Olor Calciitrante Jimmy Jazz.jpeg",
-      "tallas": []
+      "tallas": [],
+      "nuevo": true
     },
     {
       "id": "disco-humores",
