@@ -33,9 +33,10 @@ begin
   end if;
 end; $$;
 
+drop function if exists public.blog_catalog(text,uuid,text,integer,integer);
 create or replace function public.blog_catalog(
   p_search text default '', p_author uuid default null,
-  p_category text default '', p_year integer default null, p_page integer default 1
+  p_category text default '', p_year integer default null, p_page integer default 1, p_month integer default null
 ) returns jsonb language sql stable security definer set search_path=public as $$
 with published as (
   select p.*, a.display_name as author_name
@@ -47,6 +48,7 @@ with published as (
     and (p_author is null or author_id=p_author)
     and (coalesce(p_category,'')='' or category=p_category)
     and (p_year is null or extract(year from published_at at time zone 'America/Bogota')=p_year)
+    and (p_month is null or extract(month from published_at at time zone 'America/Bogota')=p_month)
 ), paged as (
   select id,slug,title,excerpt,left(body,480) as preview,category,images,author_name,published_at,updated_at
   from filtered order by published_at desc,id desc
@@ -57,10 +59,11 @@ select jsonb_build_object(
   'total',(select count(*) from filtered),
   'authors',coalesce((select jsonb_agg(x order by name) from (select distinct author_id as id,author_name as name from published) x),'[]'::jsonb),
   'categories',coalesce((select jsonb_agg(category order by category) from (select distinct category from published) x),'[]'::jsonb),
+  'months',coalesce((select jsonb_agg(to_jsonb(x) order by year desc,month) from (select extract(year from published_at at time zone 'America/Bogota')::int as year,extract(month from published_at at time zone 'America/Bogota')::int as month,count(*) as total from published group by 1,2) x),'[]'::jsonb),
   'years',coalesce((select jsonb_agg(y order by y desc) from (select distinct extract(year from published_at at time zone 'America/Bogota')::int as y from published) x),'[]'::jsonb)
 ); $$;
 
-revoke all on function public.blog_catalog(text,uuid,text,integer,integer) from public,anon,authenticated;
-grant execute on function public.blog_catalog(text,uuid,text,integer,integer) to anon,authenticated;
+revoke all on function public.blog_catalog(text,uuid,text,integer,integer,integer) from public,anon,authenticated;
+grant execute on function public.blog_catalog(text,uuid,text,integer,integer,integer) to anon,authenticated;
 commit;
 select name as categoria from public.blog_categories order by name;
