@@ -113,3 +113,18 @@
 .blog-archive details a { display: block; margin: 0 0 0 12px; font-size: 13px; border: 0; }
 .blog-archive a[aria-current] { color: #ff6170; font-weight: 700; }
 .blog-archive summary:focus-visible, .blog-archive a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Emblema de inicio visible en la barra fija del blog y del acceso de autores. */
+.blog-nav { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; }
+.blog-nav nav { flex: 1; min-width: 0; }
+.blog-nav-home { flex: 0 0 clamp(54px,6vw,100px); min-height: 52px; display: flex; align-items: center; justify-content: center; padding: 6px 10px; }
+.blog-nav-home img { width: 64px; max-height: 42px; object-fit: contain; }
+.blog-nav-home:hover { background: #151515; }
+.blog-nav-home:focus-visible, .blog-footer a:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+@media (min-width:1101px) {
+  .blog-nav nav a { padding-inline: clamp(6px,1vw,14px); }
+}
+@media (max-width:760px) {
+  .blog-menu-toggle { flex: 1; width: auto; min-width: 0; }
+  .blog-nav nav { flex: 1 0 100%; }
+}
