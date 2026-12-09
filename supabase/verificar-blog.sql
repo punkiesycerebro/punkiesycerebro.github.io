@@ -1,5 +1,9 @@
 -- Comprobaciones de permisos. Ejecutar como propietario en Supabase SQL Editor.
--- No crea usuarios, publicaciones ni imágenes.
+-- No crea usuarios, publicaciones ni imágenes. Ajusta permisos explícitos por rol.
+grant usage on schema public to anon, authenticated;
+revoke all on function public.blog_is_admin(), public.blog_can_write() from public, anon, authenticated;
+grant execute on function public.blog_is_admin(), public.blog_can_write() to authenticated;
+revoke all on function public.blog_post_dates() from public, anon, authenticated;
 do $$
 begin
   if not (select relrowsecurity from pg_class where oid='public.blog_profiles'::regclass)
