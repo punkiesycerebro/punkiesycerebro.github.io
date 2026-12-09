@@ -3,7 +3,7 @@
   const B=window.JimmyBlog, $=id=>document.getElementById(id), esc=B.escape;
   const list=$('blog-list'),note=$('blog-status'),filters=$('blog-filters'),pager=$('blog-pagination');
   let c,request=0;
-  const status=text=>{note.textContent=text;};
+  const status=text=>{note.textContent=text;note.hidden=!text;};
   const safeImg=post => (post.images||[]).map(x=>B.image(x,c)).find(Boolean)||'assets/logo-letras.png';
   const card=(post,featured=false)=>'<article class="blog-card'+(featured?' blog-featured':'')+'"><a href="'+B.articleUrl(post.slug)+'" class="blog-card-image" aria-label="Leer: '+esc(post.title)+'"><img src="'+esc(safeImg(post))+'" alt="" loading="lazy"></a><div class="blog-card-copy"><p class="eyebrow">'+esc(post.category)+'</p><h2><a href="'+B.articleUrl(post.slug)+'">'+esc(post.title)+'</a></h2><p class="blog-meta">'+esc(post.author_name)+' · <time datetime="'+esc(post.published_at)+'">'+esc(B.date(post.published_at))+'</time></p><p>'+esc(post.excerpt)+'</p><a class="blog-read" href="'+B.articleUrl(post.slug)+'">LEER PUBLICACIÓN →</a></div></article>';
   const options=(id,values,label,valueOf,textOf)=>{const select=$(id),selected=select.value;select.replaceChildren(new Option(label,''),...values.map(v=>new Option(textOf(v),valueOf(v))));select.value=selected;};
@@ -20,7 +20,7 @@
       options('blog-year',data.years||[],'Todos los años',v=>String(v),v=>String(v));
       $('blog-archive').replaceChildren(...(data.years||[]).map(year=>{const a=document.createElement('a');a.href='blog.html?anio='+year;a.textContent=year;return a;}));
       list.innerHTML=(data.posts||[]).map((p,i)=>card(p,page===1 && i===0 && !args.p_search && !args.p_author && !args.p_category && !args.p_year)).join('');
-      status(total?total+' publicaciones · Página '+page+' de '+pages:(args.p_search||args.p_author||args.p_category||args.p_year?'No hay publicaciones con esos filtros.':'Las primeras publicaciones de Jimmy Jazz estarán aquí.'));
+      status(total?total+' publicaciones · Página '+page+' de '+pages:(args.p_search||args.p_author||args.p_category||args.p_year?'No hay publicaciones con esos filtros.':''));
       pager.replaceChildren();if(pages>1){
         const numbers=[...new Set([1,page-1,page,page+1,pages].filter(x=>x>=1 && x<=pages))].sort((a,b)=>a-b);
         const link=(text,n)=>{const a=document.createElement('a'),q=new URLSearchParams(location.search);q.set('pagina',n);a.href='blog.html?'+q;a.textContent=text;if(n===page)a.setAttribute('aria-current','page');return a;};
