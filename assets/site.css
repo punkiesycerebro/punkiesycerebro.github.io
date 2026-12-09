@@ -459,12 +459,18 @@ footer > a[href="#inicio"] { grid-column: 1 / -1; justify-self: end; font-size: 
   footer > a[href="#inicio"] { grid-column: 1; }
 }
 
-/* Canal de Jimmy Jazz junto a la invitación a escuchar a la banda. */
+/* Canales de WhatsApp junto a la invitación a escuchar a la banda. */
 main .hero-actions { justify-content: center; align-items: stretch; }
 main .hero-actions .btn { max-width: 100%; }
-main .hero-actions .jimmy-channel { font-size: clamp(15px,1.4vw,19px); letter-spacing: .5px; }
-.hero-actions .jimmy-channel > svg { flex: 0 0 24px; }
-.hero-actions .jimmy-channel > span { min-width: 0; }
+main .hero-actions .whatsapp-channel { font-size: clamp(15px,1.4vw,19px); letter-spacing: .5px; }
+.hero-actions .whatsapp-channel > svg { flex: 0 0 24px; }
+.hero-actions .whatsapp-channel > span { min-width: 0; }
 @media (max-width:600px) {
   main .hero-actions .btn { width: 100%; padding-inline: 18px; }
+}
+
+.hero-channels { flex: 0 1 1100px; width: 100%; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+main .hero-actions .hero-channels .btn { width: 100%; min-width: 0; padding-inline: 20px; }
+@media (max-width:760px) {
+  .hero-channels { grid-template-columns: minmax(0,1fr); }
 }
