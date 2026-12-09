@@ -38,6 +38,9 @@
       const p=await B.api('/rest/v1/rpc/blog_article',{method:'POST',body:{p_slug:slug}});
       if(!p){$('article-title').textContent='Publicación no disponible';status('Puede haberse retirado o no estar publicada.');return;}
       document.title=p.title+' | Blog de Jimmy Jazz';
+      document.querySelector('link[rel="canonical"]')?.setAttribute('href','https://punkiesycerebro.com/'+B.articleUrl(p.slug));
+      document.querySelector('meta[name="description"]')?.setAttribute('content',p.excerpt||p.title);
+      document.querySelector('meta[property="og:title"]')?.setAttribute('content',p.title+' | Blog de Jimmy Jazz');
       $('article-title').textContent=p.title;$('article-category').textContent=p.category;$('article-author').textContent=p.author_name;
       $('article-date').textContent=B.date(p.published_at);$('article-date').dateTime=p.published_at;
       if(Date.parse(p.updated_at)-Date.parse(p.published_at)>60000){$('article-updated').textContent='Actualizado el '+B.date(p.updated_at);}
