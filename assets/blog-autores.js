@@ -55,7 +55,7 @@
     e.preventDefault();const button=$('login-submit');button.disabled=true;tell('Entrando…');
     try{const data=await B.api('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('login-email').value.trim(),password:$('login-password').value}});
       saveSession({...data,expires_at:data.expires_at||Math.floor(Date.now()/1000)+data.expires_in});$('login-password').value='';await enter();
-    }catch(error){saveSession(null);tell(error.status===400?'Revisa el correo y la contraseña.':error.message,true);}finally{button.disabled=false;}
+    }catch(error){saveSession(null);profile=null;$('login-panel').hidden=false;$('author-panel').hidden=true;tell(error.status===400?'Revisa el correo y la contraseña.':error.message,true);}finally{button.disabled=false;}
   });
   $('show-password-change').addEventListener('click',()=>{$('recovery-panel').hidden=false;$('new-password').focus();});
   $('logout').addEventListener('click',async()=>{if(!pending())return;try{await request('/auth/v1/logout',{method:'POST'});}catch{}saveSession(null);dirty=false;location.replace('autores.html');});
@@ -136,5 +136,5 @@
     }
     try{const value=sessionStorage.getItem('pyc-blog-session');if(value)session=JSON.parse(value);}catch{}
     if(session?.access_token)await enter();
-  }catch(error){saveSession(null);tell(error.message,true);}
+  }catch(error){saveSession(null);profile=null;$('login-panel').hidden=false;$('author-panel').hidden=true;tell(error.message,true);}
 })();
