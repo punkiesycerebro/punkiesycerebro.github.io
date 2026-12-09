@@ -19,11 +19,11 @@ begin
   if has_function_privilege('anon','public.blog_is_admin()','EXECUTE') then
     raise exception 'La función de administración no debe ser pública';
   end if;
-  if not has_function_privilege('anon','public.blog_catalog(text,uuid,text,integer,integer)','EXECUTE') then
+  if not has_function_privilege('anon','public.blog_catalog(text,uuid,text,integer,integer,integer)','EXECUTE') then
     raise exception 'Falta habilitar la lectura del blog público';
   end if;
 end; $$;
 select 'Permisos básicos correctos' as resultado;
 select tablename,policyname,roles,cmd
-from pg_policies where schemaname='public' and tablename in ('blog_profiles','blog_posts')
+from pg_policies where schemaname='public' and tablename in ('blog_profiles','blog_posts','blog_categories')
 order by tablename,policyname;
