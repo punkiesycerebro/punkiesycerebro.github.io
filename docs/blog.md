@@ -70,7 +70,7 @@ textContent en el cuerpo. Las imágenes solo se aceptan de la carpeta pública
 blog-images del proyecto configurado. No hay comentarios públicos.
 
 Sesión: tokens de usuario en sessionStorage y memoria, con renovación al expirar.
-No hay tokens ni contraseñas en el HTML, el repositorio, analítica o enlaces.
+No se incorporan tokens de usuario ni contraseñas al HTML, al repositorio o a Analytics.
 La página autores.html no carga Analytics, es noindex y limpia el fragmento del
 correo de recuperación al recibirlo. Recuperar contraseña requiere configurar
 la entrega de correo de Supabase y comprobar que llega con la cuenta real.
@@ -92,3 +92,11 @@ El ejecutor de comandos está indisponible, por lo que no se hizo prueba de nave
 Los permisos básicos tienen una comprobación SQL dedicada. La edición entre
 cuentas, publicación real, recuperación y adaptación visual deben probarse con
 las cuentas de la banda antes de dar la configuración por terminada.
+
+## Activación confirmada con el propietario
+
+El propietario confirmó la revocación de la Secret key expuesta. La cuenta
+punkiesycerebro@gmail.com aparece con role=admin y active=true. También ejecutó
+supabase/verificar-blog.sql sin errores y mostró el listado de políticas.
+Quedan la prueba de inicio de sesión y la primera publicación real desde la web,
+la segunda cuenta de autor y la entrega de correo para recuperación.
