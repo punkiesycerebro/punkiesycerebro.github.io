@@ -1,7 +1,7 @@
 'use strict';
 (async () => {
   const B=window.JimmyBlog,$=id=>document.getElementById(id),esc=B.escape;
-  let session=null,profile=null,posts=[],current=null,images=[],dirty=false,uploading=false,refreshing=null,c,listPage=0;
+  let session=null,profile=null,posts=[],current=null,images=[],dirty=false,uploading=false,refreshing=null,c,listPage=0,authorNames={};
   const tell=(text,error=false)=>{$('author-status').textContent=text;$('author-status').dataset.state=error?'error':'info';};
   const saveSession=value=>{session=value;try{if(value)sessionStorage.setItem('pyc-blog-session',JSON.stringify(value));else sessionStorage.removeItem('pyc-blog-session');}catch{}};
   async function token(){
@@ -36,12 +36,13 @@
     let path='/rest/v1/blog_posts?select=*&order=updated_at.desc&limit=20&offset='+(listPage*20);
     if(profile.role!=='admin')path+='&author_id=eq.'+session.user.id;
     posts=await request(path);
-    $('author-posts').innerHTML=posts.length?posts.map(p=>'<article class="author-post"><div><p class="eyebrow">'+(p.status==='published'?'PUBLICADO':'BORRADOR')+'</p><h3>'+esc(p.title)+'</h3><p class="blog-meta">'+(p.published_at?B.date(p.published_at):'Sin publicar')+'</p></div><div class="blog-actions"><button class="btn" type="button" data-edit-post="'+esc(p.id)+'">EDITAR</button>'+(p.status==='published'?'<a class="btn" href="'+B.articleUrl(p.slug)+'" target="_blank" rel="noopener noreferrer">VER ↗</a>':'')+'</div></article>').join(''):'<p>Todavía no tienes publicaciones. Pulsa «Nueva publicación».</p>';
+    $('author-posts').innerHTML=posts.length?posts.map(p=>'<article class="author-post"><div><p class="eyebrow">'+(p.status==='published'?'PUBLICADO':'BORRADOR')+'</p><h3>'+esc(p.title)+'</h3><p class="blog-meta">'+esc(authorNames[p.author_id]||profile.display_name)+' · '+(p.published_at?B.date(p.published_at):'Sin publicar')+'</p></div><div class="blog-actions"><button class="btn" type="button" data-edit-post="'+esc(p.id)+'">EDITAR</button>'+(p.status==='published'?'<a class="btn" href="'+B.articleUrl(p.slug)+'" target="_blank" rel="noopener noreferrer">VER ↗</a>':'')+'</div></article>').join(''):'<p>Todavía no tienes publicaciones. Pulsa «Nueva publicación».</p>';
     $('author-list-note').textContent='Página '+(listPage+1);$('author-previous').disabled=listPage===0;$('author-next').disabled=posts.length<20;
   }
   async function listAuthors(){
     if(profile.role!=='admin')return;
     const authors=await request('/rest/v1/blog_profiles?select=id,display_name,role,active&order=display_name');
+    authorNames=Object.fromEntries(authors.map(a=>[a.id,a.display_name]));
     $('authors-list').innerHTML=authors.map(a=>'<li><span>'+esc(a.display_name)+' · '+(a.role==='admin'?'Administrador':'Autor')+' · '+(a.active?'Activo':'Desactivado')+'</span>'+(a.id!==session.user.id?'<button class="btn" type="button" data-author-id="'+esc(a.id)+'" data-active="'+String(!a.active)+'">'+(a.active?'DESACTIVAR':'ACTIVAR')+'</button>':'')+'</li>').join('');
   }
   async function enter(){
@@ -49,7 +50,7 @@
     const rows=await request('/rest/v1/blog_profiles?select=*&id=eq.'+user.id);
     profile=rows[0];if(!profile?.active)throw Error('Tu cuenta aún no tiene acceso de autor. Contacta al administrador.');
     $('login-panel').hidden=true;$('author-panel').hidden=false;$('author-name').textContent=profile.display_name;
-    $('manage-authors').hidden=profile.role!=='admin';await listPosts();await listAuthors();tell('');
+    $('manage-authors').hidden=profile.role!=='admin';await listAuthors();await listPosts();tell('');
   }
   $('login-form').addEventListener('submit',async e=>{
     e.preventDefault();const button=$('login-submit');button.disabled=true;tell('Entrando…');
@@ -103,7 +104,7 @@
   });
   $('preview-post').addEventListener('click',()=>{
     $('preview-title').textContent=$('post-title').value||'Sin título';$('preview-body').textContent=$('post-body').value;
-    $('preview-meta').textContent=profile.display_name+' · '+(current?.published_at?B.date(current.published_at):'Borrador sin publicar');
+    $('preview-meta').textContent=(current&&current.author_id!==session.user.id?(authorNames[current.author_id]||'Autor original'):profile.display_name)+' · '+(current?.published_at?B.date(current.published_at):'Borrador sin publicar');
     $('preview-images').replaceChildren(...images.map(src=>{const img=document.createElement('img');img.src=src;img.alt='Vista previa';return img;}));$('preview-dialog').showModal();
   });
   $('close-preview').addEventListener('click',()=>$('preview-dialog').close());
