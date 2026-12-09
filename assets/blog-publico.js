@@ -5,12 +5,33 @@
   let c,request=0;
   const status=text=>{note.textContent=text;note.hidden=!text;};
   const safeImg=post => (post.images||[]).map(x=>B.image(x,c)).find(Boolean)||'assets/logo-letras.png';
-  const card=(post,featured=false)=>'<article class="blog-card'+(featured?' blog-featured':'')+'"><a href="'+B.articleUrl(post.slug)+'" class="blog-card-image" aria-label="Leer: '+esc(post.title)+'"><img src="'+esc(safeImg(post))+'" alt="" loading="lazy"></a><div class="blog-card-copy"><p class="eyebrow">'+esc(post.category)+'</p><h2><a href="'+B.articleUrl(post.slug)+'">'+esc(post.title)+'</a></h2><p class="blog-meta">'+esc(post.author_name)+' · <time datetime="'+esc(post.published_at)+'">'+esc(B.date(post.published_at))+'</time></p><p>'+esc(post.excerpt)+'</p><a class="blog-read" href="'+B.articleUrl(post.slug)+'">LEER PUBLICACIÓN →</a></div></article>';
+  const normalize=text=>String(text||'').replace(/\s+/g,' ').trim();
+  const teaser=text=>{const value=normalize(text);if(value.length<=340)return value;const cut=value.slice(0,341),space=cut.lastIndexOf(' ');return cut.slice(0,space>260?space:340).trimEnd()+'…';};
+  const previewCopy=post=>{
+    const body=normalize(post.preview),summary=normalize(post.excerpt);
+    const distinct=summary&&body&&!body.startsWith(summary.replace(/…$|\.\.\.$/,'').trimEnd());
+    return (distinct?'<p class="blog-summary">'+esc(summary)+'</p>':'')+'<p class="blog-teaser">'+esc(teaser(body||summary))+'</p>';
+  };
+  const card=(post,featured=false)=>'<article class="blog-card'+(featured?' blog-featured':'')+'"><a href="'+B.articleUrl(post.slug)+'" class="blog-card-image" aria-label="Leer: '+esc(post.title)+'"><img src="'+esc(safeImg(post))+'" alt="" loading="lazy"></a><div class="blog-card-copy"><p class="eyebrow">'+esc(post.category)+'</p><h2><a href="'+B.articleUrl(post.slug)+'">'+esc(post.title)+'</a></h2><p class="blog-meta">'+esc(post.author_name)+' · <time datetime="'+esc(post.published_at)+'">'+esc(B.date(post.published_at))+'</time></p>'+previewCopy(post)+'<a class="blog-read" href="'+B.articleUrl(post.slug)+'">CONTINUAR LEYENDO →</a></div></article>';
+  const monthNames=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  function renderArchive(data,year,month){
+    $('blog-archive').replaceChildren(...(data.years||[]).map(y=>{
+      const group=document.createElement('details'),heading=document.createElement('summary'),all=document.createElement('a');
+      heading.textContent=String(y);group.open=Number(y)===year;group.append(heading);
+      all.href='blog.html?anio='+y;all.textContent='Todo el año';if(Number(y)===year&&!month)all.setAttribute('aria-current','page');group.append(all);
+      for(const item of data.months||[]){if(Number(item.year)!==Number(y)||item.month<1||item.month>12)continue;
+        const a=document.createElement('a');a.href='blog.html?anio='+y+'&mes='+item.month;
+        a.textContent=monthNames[item.month-1]+' ('+item.total+')';
+        a.setAttribute('aria-label',monthNames[item.month-1]+' de '+y+': '+item.total+' publicaciones');
+        if(Number(y)===year&&Number(item.month)===month)a.setAttribute('aria-current','page');group.append(a);
+      }return group;
+    }));
+  }
   const options=(id,values,label,valueOf,textOf)=>{const select=$(id),selected=select.value;select.replaceChildren(new Option(label,''),...values.map(v=>new Option(textOf(v),valueOf(v))));select.value=selected;};
   async function load() {
     const version=++request;status('Cargando publicaciones…');list.setAttribute('aria-busy','true');
     const query=new URLSearchParams(location.search),rawPage=Number(query.get('pagina')),page=Number.isSafeInteger(rawPage)&&rawPage>0?rawPage:1;
-    const args={p_search:$('blog-search').value.trim(),p_author:$('blog-author').value||null,p_category:$('blog-category').value,p_year:$('blog-year').value?Number($('blog-year').value):null,p_page:page};
+    const args={p_search:$('blog-search').value.trim(),p_author:$('blog-author').value||null,p_category:$('blog-category').value,p_year:$('blog-year').value?Number($('blog-year').value):null,p_page:page,p_month:Number(query.get('mes'))>=1&&Number(query.get('mes'))<=12?Number(query.get('mes')):null};
     try {
       const data=await B.api('/rest/v1/rpc/blog_catalog',{method:'POST',body:args});if(version!==request)return;
       const total=Number(data.total)||0,pages=Math.max(1,Math.ceil(total/9));
@@ -18,8 +39,9 @@
       options('blog-author',data.authors||[],'Todos los autores',v=>v.id,v=>v.name);
       options('blog-category',data.categories||[],'Todas las categorías',v=>v,v=>v);
       options('blog-year',data.years||[],'Todos los años',v=>String(v),v=>String(v));
-      $('blog-archive').replaceChildren(...(data.years||[]).map(year=>{const a=document.createElement('a');a.href='blog.html?anio='+year;a.textContent=year;return a;}));
-      list.innerHTML=(data.posts||[]).map((p,i)=>card(p,page===1 && i===0 && !args.p_search && !args.p_author && !args.p_category && !args.p_year)).join('');
+      renderArchive(data,args.p_year,args.p_month);
+      $('blog-period').hidden=!args.p_month;$('blog-period').textContent=args.p_month?monthNames[args.p_month-1]+' de '+args.p_year:'';
+      list.innerHTML=(data.posts||[]).map((p,i)=>card(p,page===1 && i===0 && !args.p_search && !args.p_author && !args.p_category && !args.p_year && !args.p_month)).join('');
       status(total?total+' publicaciones · Página '+page+' de '+pages:(args.p_search||args.p_author||args.p_category||args.p_year?'No hay publicaciones con esos filtros.':''));
       pager.replaceChildren();if(pages>1){
         const numbers=[...new Set([1,page-1,page,page+1,pages].filter(x=>x>=1 && x<=pages))].sort((a,b)=>a-b);
