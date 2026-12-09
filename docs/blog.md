@@ -87,7 +87,8 @@ El único cambio de contenido en la portada es el enlace Blog en el menú.
 ## Validación pendiente de despliegue
 
 La ejecución del esquema fue confirmada por el propietario mediante captura.
-Los scripts se verifican por sintaxis, renderizado escapado y referencias a IDs.
+Sintaxis de tres scripts, IDs de ambas páginas y CSS verificados. Flujo de autor ejecutado con DOM/API simulados: entrar, crear borrador, renderizar título escapado, publicar con control de concurrencia, fecha delegada al servidor y listado restringido al autor. Sin solicitudes reales ni cuentas de prueba en Supabase. Pendiente prueba visual y entre cuentas reales. Tarjeta pública probada con texto malicioso escapado y enlace accesible; cuerpo de artículo usa textContent.
+El ejecutor de comandos está indisponible, por lo que no se hizo prueba de navegador.
 Los permisos básicos tienen una comprobación SQL dedicada. La edición entre
 cuentas, publicación real, recuperación y adaptación visual deben probarse con
 las cuentas de la banda antes de dar la configuración por terminada.
