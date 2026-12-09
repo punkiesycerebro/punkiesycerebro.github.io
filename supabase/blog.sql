@@ -35,10 +35,11 @@ as $$ select exists(select 1 from public.blog_profiles where id=(select auth.uid
 create or replace function public.blog_can_write() returns boolean
 language sql stable security definer set search_path=public
 as $$ select exists(select 1 from public.blog_profiles where id=(select auth.uid()) and active); $$;
-revoke all on function public.blog_is_admin(), public.blog_can_write() from public;
+revoke all on function public.blog_is_admin(), public.blog_can_write() from public, anon, authenticated;
 grant execute on function public.blog_is_admin(), public.blog_can_write() to authenticated;
 
-revoke all on public.blog_profiles, public.blog_posts from anon, authenticated;
+grant usage on schema public to anon, authenticated;
+revoke all on public.blog_profiles, public.blog_posts from public, anon, authenticated;
 grant select, insert, update on public.blog_profiles to authenticated;
 grant select on public.blog_posts to anon, authenticated;
 grant insert, update, delete on public.blog_posts to authenticated;
@@ -89,6 +90,7 @@ begin
   new.updated_at := now();
   return new;
 end; $$;
+revoke all on function public.blog_post_dates() from public, anon, authenticated;
 drop trigger if exists blog_post_dates on public.blog_posts;
 create trigger blog_post_dates before insert or update on public.blog_posts
 for each row execute function public.blog_post_dates();
@@ -129,7 +131,7 @@ select jsonb_build_object('id',p.id,'slug',p.slug,'title',p.title,'excerpt',p.ex
 from public.blog_posts p join public.blog_profiles a on a.id=p.author_id
 where p.status='published' and p.slug=p_slug limit 1;
 $$;
-revoke all on function public.blog_catalog(text,uuid,text,integer,integer), public.blog_article(text) from public;
+revoke all on function public.blog_catalog(text,uuid,text,integer,integer), public.blog_article(text) from public, anon, authenticated;
 grant execute on function public.blog_catalog(text,uuid,text,integer,integer), public.blog_article(text) to anon, authenticated;
 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
