@@ -107,7 +107,7 @@ Para un proyecto ya instalado, ejecutar una vez el contenido completo de
 supabase/blog-editor-v2.sql en SQL Editor antes de publicar esta versión del
 frontend. Puede repetirse y conserva entradas, imágenes y cuentas. El instalador
 supabase/blog.sql ya incorpora estos cambios para proyectos nuevos.
-La confirmación de ejecución de esta actualización sigue pendiente.
+El propietario ejecutó la actualización completa y mostró el resultado con las cuatro categorías.
 
 Las tarjetas muestran hasta 340 caracteres del comienzo del texto y el enlace
 CONTINUAR LEYENDO. El resumen manual se conserva cuando aporta un texto distinto;
@@ -142,4 +142,4 @@ incluso si falla refrescar la lista, fechas del servidor y escape de títulos.
 El listado público se probó con año/mes, conteos, enlaces, reinicio del filtro,
 prelectura truncada y texto malicioso escapado. No se crearon entradas de prueba
 en Supabase. No hubo navegador disponible; queda prueba visual con la banda y
-verificación de la migración en Supabase.
+prueba entre cuentas reales; la ejecución de la migración fue confirmada por captura.
