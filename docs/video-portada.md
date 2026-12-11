@@ -1,18 +1,22 @@
 # Video promocional en la portada
 
 ## Estado
-Integración preparada. No publicar hasta incorporar el video real y comprobar su
-reproducción. La máquina de procesamiento no llegó a estar disponible; no se pudo
-descargar, abrir ni optimizar el archivo adjunto PROMO.mp4.
-El propietario está comprobando su peso para subirlo directamente al repositorio.
+El propietario incorporó media/PROMO.mp4 al repositorio el 11 de diciembre de
+2026, después de preparar una copia más liviana. Tamaño: 18.266.254 bytes
+(aproximadamente 18,3 MB). Blob: 3f8df313e427147bf01ead95cab0f2e0511a1593.
+El archivo coincide con la ruta utilizada por el reproductor.
+
+La máquina de procesamiento no llegó a estar disponible. No se pudo descargar,
+inspeccionar los códecs ni reproducir el archivo en un navegador desde esta tarea.
+Se publica la integración solicitada con controles nativos y recuperación de
+las cuatro fotos si el navegador no puede reproducir el MP4. No afirmar una
+comprobación visual o auditiva que no se realizó.
 
 ## Archivo
-Ruta prevista: media/PROMO.mp4 (se distingue entre mayúsculas y minúsculas).
-Para compatibilidad amplia, MP4 con video H.264 y audio AAC. La extensión por sí
-sola no garantiza esos códecs: verificar la reproducción del archivo real antes
-de publicar. Para una carga rápida, preferir una versión optimizada a 720p o
-1080p con inicio rápido (fast start). El límite de carga por la interfaz web de
-GitHub es 25 MiB; confirmar el tamaño antes de dar instrucciones de subida.
+Ruta: media/PROMO.mp4 (se distingue entre mayúsculas y minúsculas).
+Para próximas versiones, preferir MP4 con video H.264, audio AAC e inicio rápido
+(fast start), optimizado a 720p o 1080p. El límite de carga por la interfaz web de
+GitHub es 25 MiB. Guardar el original fuera del repositorio antes de comprimir.
 
 ## Comportamiento
 El video se muestra completo, sin recortar textos ni contenido. Conserva la
@@ -32,7 +36,8 @@ ya están presentes y visibles por defecto. Retirar también el bloque cover-pro
 si se quiere limpiar el HTML. Mantener el resto del inicio y sus botones.
 
 ## Validación
-Sintaxis JavaScript, IDs del HTML y CSS comprobados. DOM simulado: inicio
-silenciado, preferencias de movimiento y datos, rechazo de autoplay, pausa al
-cambiar preferencia y recuperación de las cuatro fotos si hay error.
-Pendiente video real, reproducción/audio/encuadre y revisión visual en navegador.
+Archivo y tamaño comprobados en el árbol de GitHub; las cuatro fotografías
+conservan sus blobs originales. Sintaxis JavaScript, IDs del HTML y CSS
+comprobados. DOM simulado: inicio silenciado, preferencias de movimiento y datos,
+rechazo de autoplay, pausa al cambiar preferencia y recuperación de fotos.
+Pendiente revisión visual y auditiva del MP4 en un navegador real.
