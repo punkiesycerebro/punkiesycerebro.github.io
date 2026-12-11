@@ -21,12 +21,30 @@ GitHub es 25 MiB. Guardar el original fuera del repositorio antes de comprimir.
 ## Comportamiento
 El video se muestra completo, sin recortar textos ni contenido. Conserva la
 franja de portada en escritorio y se adapta al formato del archivo en móvil.
-Inicia silenciado e intenta reproducirse en bucle. Se conservan los controles
-nativos para pausar y activar el audio. Con reducción de movimiento o ahorro de
+Intenta iniciar con audio a volumen completo cuando el navegador lo permite.
+Si la política de autoplay bloquea el sonido, continúa silenciado y muestra el
+botón ACTIVAR SONIDO. Ese botón activa el audio y solicita reproducir dentro del
+clic o toque de la persona; después permite SILENCIAR. Se conservan los controles
+nativos para pausar, cambiar volumen y ver en pantalla completa. Con reducción de movimiento o ahorro de
 datos, se espera a que la persona pulse reproducir. Si el navegador bloquea el
 inicio automático, los controles permiten iniciarlo manualmente.
 Las fotos originales siguen en el HTML: aparecen mientras se obtiene la
 información del video, si JavaScript está desactivado o si el archivo falla.
+
+## Fondo y controles de audio
+Los lados se llenan con una ampliación desenfocada y oscurecida del video. El
+reproductor nítido permanece centrado y completo. Un canvas decorativo de 640×360
+copia cuadros del mismo reproductor, a un máximo aproximado de 12 cuadros por
+segundo: no se carga ni decodifica un segundo MP4 y no hay una segunda pista de
+audio que pueda sonar duplicada o desincronizada. El canvas se detiene al pausar,
+ocultar la pestaña o activar reducción de movimiento. Al buscar otro momento se
+actualiza el fondo con ese cuadro. Si canvas no está disponible queda un fondo
+oscuro de respaldo y el video principal conserva sus controles.
+El botón de audio permanece visible en la esquina superior derecha y refleja
+también cambios de volumen realizados en los controles nativos.
+Los intentos de reproducción pendientes se invalidan al pausar, cambiar la
+preferencia de movimiento o pulsar el botón, evitando que un rechazo anterior
+vuelva a silenciar la decisión reciente de la persona.
 
 ## Respaldo y restauración
 Rama: codex/respaldo-portada-fotos-20261211.
@@ -38,6 +56,9 @@ si se quiere limpiar el HTML. Mantener el resto del inicio y sus botones.
 ## Validación
 Archivo y tamaño comprobados en el árbol de GitHub; las cuatro fotografías
 conservan sus blobs originales. Sintaxis JavaScript, IDs del HTML y CSS
-comprobados. DOM simulado: inicio silenciado, preferencias de movimiento y datos,
-rechazo de autoplay, pausa al cambiar preferencia y recuperación de fotos.
+comprobados. DOM simulado: audio automático permitido; audio bloqueado con continuación
+silenciada; autoplay bloqueado con activación mediante un toque; preferencias de
+movimiento y datos; ausencia de canvas; requestAnimationFrame alternativo;
+rechazo tardío de un intento anterior; dibujado del fondo con proporción
+conservada, frecuencia limitada, pausa en pestaña oculta y recuperación de fotos.
 Pendiente revisión visual y auditiva del MP4 en un navegador real.
