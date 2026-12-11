@@ -475,11 +475,18 @@ main .hero-actions .hero-channels .btn { width: 100%; min-width: 0; padding-inli
   .hero-channels { grid-template-columns: minmax(0,1fr); }
 }
 
-/* Video de portada: se muestra completo; las fotos quedan como alternativa. */
+/* Promoción: video completo sobre el mismo contenido ampliado y desenfocado. */
 .cover-promo[hidden], .band-photos[hidden] { display: none !important; }
 .cover-promo { background: #000; }
-.cover-promo video { display: block; width: 100%; height: clamp(300px,37vw,610px); object-fit: contain; background: #000; }
+.promo-stage { position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; height: clamp(300px,37vw,610px); overflow: hidden; background: radial-gradient(ellipse at center,#392025,#080808); }
+.promo-backdrop { position: absolute; inset: -5%; width: 110%; height: 110%; object-fit: cover; filter: blur(24px); opacity: .85; pointer-events: none; }
+.promo-stage::after { content: ""; position: absolute; inset: 0; z-index: 1; background: #0006; pointer-events: none; }
+.promo-stage video { position: relative; z-index: 2; display: block; width: auto; max-width: 100%; height: 100%; object-fit: contain; background: #000; box-shadow: 0 0 44px #0009; }
+.promo-stage .promo-sound { position: absolute; top: 16px; right: 16px; z-index: 3; max-width: calc(100% - 32px); min-height: 44px; padding: 10px 14px; background: #080808e8; border-color: #e23645; color: #fff; font: 400 15px/1.4 var(--display); letter-spacing: .5px; box-shadow: 0 3px 16px #0006; }
+.promo-sound svg { flex: 0 0 20px; }
+.promo-sound[aria-pressed="true"] { border-color: #aaa; }
 .promo-video-hint { margin: 0; padding: 9px 5%; color: #c2c2c2; text-align: center; font-size: 12px; line-height: 1.6; border-bottom: 1px solid #303030; }
 @media (max-width:760px) {
-  .cover-promo video { height: auto; min-height: 180px; max-height: 70vh; max-height: 70svh; }
+  .promo-stage { height: min(70vh,610px); height: min(70svh,610px); }
+  .promo-stage .promo-sound { top: 10px; right: 10px; max-width: calc(100% - 20px); padding: 8px 10px; font-size: 13px; }
 }
