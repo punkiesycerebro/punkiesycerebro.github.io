@@ -17,12 +17,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/logo-emblema.png">
   <link rel="preload" href="assets/fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=20261211-video-promo">
+  <link rel="stylesheet" href="assets/site.css?v=20261211-video-fondo-audio">
   <link rel="stylesheet" href="assets/tienda.css?v=20261203-nuevo-disco">
   <script src="assets/tienda.js?v=20261203-nuevo-disco" defer></script>
   <script src="assets/contenido.js?v=20261021-reservas" defer></script>
   <script src="assets/site.js?v=20261021-emblema" defer></script>
-  <script src="assets/promo.js?v=20261211-1" defer></script>
+  <script src="assets/promo.js?v=20261211-2" defer></script>
   <script src="assets/visitas.js?v=20261021-1" defer></script>
   <script src="assets/analitica.js?v=20261120-1" defer></script>
   <link rel="stylesheet" href="assets/blog.css?v=20261209-2">
@@ -50,8 +50,12 @@
 <main id="contenido">
 <section class="cover" aria-labelledby="hero-title">
   <div class="cover-promo" id="cover-promo" role="region" aria-label="Video promocional del disco" hidden>
-    <video id="promo-video" data-src="media/PROMO.mp4" controls muted loop playsinline preload="metadata" aria-label="Promoción del nuevo disco de Punkies y Cerebro" aria-describedby="promo-video-hint"></video>
-    <p id="promo-video-hint" class="promo-video-hint">El video comienza sin sonido. Usa los controles para activar el audio o pausar.</p>
+    <div class="promo-stage">
+      <canvas class="promo-backdrop" id="promo-backdrop" width="640" height="360" aria-hidden="true"></canvas>
+      <video id="promo-video" data-src="media/PROMO.mp4" controls muted loop playsinline preload="metadata" aria-label="Promoción del nuevo disco de Punkies y Cerebro" aria-describedby="promo-video-hint"></video>
+      <button class="btn promo-sound" id="promo-sound" type="button" aria-label="Sonido del video" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 5-6 4H2v6h3l6 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span id="promo-sound-label">ACTIVAR SONIDO</span></button>
+    </div>
+    <p id="promo-video-hint" class="promo-video-hint" role="status">Activa el sonido para escuchar la promoción.</p>
   </div>
   <div class="band-photos" id="cover-photos"><figure class="member jimmy"><img src="media/Jimmy%20Jazz_Voz%20y%20Bajo.jpeg" alt="Jimmy Jazz, voz y bajo, en concierto" width="853" height="1280" fetchpriority="high"><figcaption><strong>Jimmy Jazz</strong><span>Voz y Bajo</span></figcaption></figure>
 <figure class="member camilo"><img src="media/Juan%20Camilo%20R_Bateria.jpeg" alt="Juan Camilo R, batería y coros, en concierto" width="1080" height="720" decoding="async"><figcaption><strong>Juan Camilo R</strong><span>Batería y Coros</span></figcaption></figure>
