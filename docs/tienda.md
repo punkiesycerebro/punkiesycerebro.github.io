@@ -186,8 +186,8 @@ Una compra de dos discos de preventa y un CD 2018 suma 130000 COP para Punkies;
 al añadir un disco de Jimmy por 20000 COP, el total general es 150000 COP y cada
 mensaje conserva solo su subtotal. Son pruebas en memoria, sin envío de pedidos.
 Sin navegador disponible para revisión visual; sintaxis JS, JSON, IDs, imágenes
-y CSS comprobados. La carátula del repositorio se inspeccionó y coincide con la
-aportada por el propietario.
+y CSS comprobados. La comprobación posterior del propietario detectó que esa carátula seguía
+siendo la versión anterior; ver la corrección de carátula.
 
 ## Precio regular, mensaje y compra directa de preventa
 
@@ -207,11 +207,24 @@ El flujo reutiliza addSelection tanto para formularios normales como para la
 compra de preventa, con validación de cantidades, tallas y disponibilidad.
 
 La carátula oficial se referencia con la misma versión nueva en portada,
-sección Música, tarjeta, discografía y EPK. Se conserva el archivo original de
-alta resolución que coincide con el aportado por el propietario.
+sección Música, tarjeta, discografía y EPK. Se conserva el archivo anterior para respaldo. La nueva carátula se incorpora
+con un nombre distinto, según la corrección siguiente.
 
 Validación con el script real y DOM simulado: referencia de 60000 y compra por
 40000; mensaje de preventa; clic directo al carrito con una copia añadida y sin
 desplazamiento a tienda; máximo 99; tallas obligatorias de artículos normales;
 pedidos mixtos separados por vendedor; recálculo desde el catálogo y protección
 del botón cuando finaliza la preventa. No se enviaron pedidos reales.
+
+## Corrección de carátula
+El propietario confirmó que media/este-lado-hacia-el-enemigo-caratula.jpeg sigue
+siendo la versión anterior. Cambiar parámetros de caché no sustituye esa imagen.
+Esta rama prepara un archivo independiente para la nueva carátula y actualiza
+sus cinco usos: portada, Música, tienda, discografía y EPK.
+
+PENDIENTE: el propietario debe subir el archivo original nuevo a esta rama.
+La ruta prevista es media/este-lado-hacia-el-enemigo-caratula-nueva.jpeg; si lo sube con otro nombre
+o extensión, ajustar ambas referencias de catálogo y las tres del HTML.
+Verificar que el blob sea diferente al anterior y que la imagen corresponda
+visualmente con la nueva carátula antes de fusionar y publicar. Mantener la
+imagen anterior intacta como respaldo. Los precios y el carrito se conservan.
