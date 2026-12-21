@@ -61,7 +61,7 @@
     const lines = [`Hola, ${sellers[seller].name}. Quiero comprar:`, ''];
     for (const item of rows) {
       const product = findProduct(item.id);
-      lines.push(`• ${product.producto}${item.size ? ' — Talla ' + item.size : ''}`, `Cantidad: ${item.quantity} | Unidad: ${money(product.precio)} | Subtotal: ${money(product.precio * item.quantity)}`, '');
+      lines.push(`• ${product.producto}${product.preventa === true ? ' — PREVENTA' : ''}${item.size ? ' — Talla ' + item.size : ''}`, `Cantidad: ${item.quantity} | Unidad: ${money(product.precio)} | Subtotal: ${money(product.precio * item.quantity)}`, '');
     }
     const total = subtotal(rows);
     lines.push(`Total de productos: ${money(total)} COP`, 'Envío por acordar. ¿Me confirman disponibilidad, pago y entrega?');
@@ -116,8 +116,8 @@
         const index = catalog.indexOf(product);
         const purchase = product.proximamente
           ? '<p class="product-coming-soon">PRÓXIMAMENTE</p>'
-          : `<p class="product-price">${money(product.precio)} <small>COP</small></p><form data-product="${escape(product.id)}"><div class="product-options">${product.tallas.length ? `<label for="size-${seller}-${index}">Talla<select id="size-${seller}-${index}" name="size" required><option value="">Elige tu talla</option>${product.tallas.map(size => `<option value="${escape(size)}">${escape(size)}</option>`).join('')}</select></label>` : ''}<label for="quantity-${seller}-${index}">Cantidad<input id="quantity-${seller}-${index}" name="quantity" type="number" min="1" max="${maxQuantity}" step="1" value="1" required></label></div><button class="btn primary" type="submit">AÑADIR AL CARRITO +</button></form>`;
-        return `<article class="product-card" data-product-card="${escape(product.id)}">${photo(product)}<div class="product-info"><p class="product-category">${product.nuevo === true ? '<span class="product-new-badge">NUEVO DISCO</span>' : escape(product.categoria)}</p><h4>${escape(product.producto)}</h4>${product.descripcion ? `<p class="product-description">${escape(product.descripcion)}</p>` : ''}${purchase}</div></article>`;
+          : `<p class="product-price">${product.preventa === true ? '<span class="product-price-label">PRECIO EN PREVENTA</span>' : ''}${money(product.precio)} <small>COP</small></p><form data-product="${escape(product.id)}"><div class="product-options">${product.tallas.length ? `<label for="size-${seller}-${index}">Talla<select id="size-${seller}-${index}" name="size" required><option value="">Elige tu talla</option>${product.tallas.map(size => `<option value="${escape(size)}">${escape(size)}</option>`).join('')}</select></label>` : ''}<label for="quantity-${seller}-${index}">Cantidad<input id="quantity-${seller}-${index}" name="quantity" type="number" min="1" max="${maxQuantity}" step="1" value="1" required></label></div><button class="btn primary" type="submit">AÑADIR AL CARRITO +</button></form>`;
+        return `<article class="product-card" id="producto-${escape(product.id)}" data-product-card="${escape(product.id)}">${photo(product)}<div class="product-info"><p class="product-category">${product.nuevo === true ? '<span class="product-new-badge">NUEVO DISCO</span>' : escape(product.categoria)}</p><h4>${escape(product.producto)}</h4>${product.descripcion ? `<p class="product-description">${escape(product.descripcion)}</p>` : ''}${purchase}</div></article>`;
       }).join('');
     host.innerHTML = [['discos', 'DISCOS'], ['otros', 'DEMÁS ARTÍCULOS'], ['libros', 'LIBROS']].map(([group, title]) => {
       const content = cards('punkies', group);
@@ -136,6 +136,13 @@
     if (previous !== JSON.stringify(cart)) status('Actualizamos tu carrito según el catálogo disponible.', true);
     if (!storageAvailable) status('Puedes comprar en esta visita, pero este navegador no permite guardar el carrito al cerrar la página.');
     renderCart();
+    document.querySelectorAll('[data-product-price]').forEach(node => {
+      const product = findProduct(node.dataset.productPrice);
+      if (product && !product.proximamente) node.textContent = money(product.precio);
+    });
+    // El enlace de preventa también funciona si se abre antes de cargar el catálogo.
+    const linkedProduct = document.getElementById(location.hash.slice(1));
+    if (linkedProduct?.matches('.product-card')) linkedProduct.scrollIntoView({ block: 'start' });
   };
   const addProduct = event => {
     const form = event.target.closest('[data-product]');
