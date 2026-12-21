@@ -186,8 +186,8 @@ Una compra de dos discos de preventa y un CD 2018 suma 130000 COP para Punkies;
 al añadir un disco de Jimmy por 20000 COP, el total general es 150000 COP y cada
 mensaje conserva solo su subtotal. Son pruebas en memoria, sin envío de pedidos.
 Sin navegador disponible para revisión visual; sintaxis JS, JSON, IDs, imágenes
-y CSS comprobados. La carátula del repositorio se inspeccionó y coincide con la
-aportada por el propietario.
+y CSS comprobados. La comprobación posterior del propietario detectó que esa carátula seguía
+siendo la versión anterior; ver la corrección de carátula.
 
 ## Precio regular, mensaje y compra directa de preventa
 
@@ -207,11 +207,31 @@ El flujo reutiliza addSelection tanto para formularios normales como para la
 compra de preventa, con validación de cantidades, tallas y disponibilidad.
 
 La carátula oficial se referencia con la misma versión nueva en portada,
-sección Música, tarjeta, discografía y EPK. Se conserva el archivo original de
-alta resolución que coincide con el aportado por el propietario.
+sección Música, tarjeta, discografía y EPK. Se conserva el archivo anterior para respaldo. La nueva carátula se incorpora
+con un nombre distinto, según la corrección siguiente.
 
 Validación con el script real y DOM simulado: referencia de 60000 y compra por
 40000; mensaje de preventa; clic directo al carrito con una copia añadida y sin
 desplazamiento a tienda; máximo 99; tallas obligatorias de artículos normales;
 pedidos mixtos separados por vendedor; recálculo desde el catálogo y protección
 del botón cuando finaliza la preventa. No se enviaron pedidos reales.
+
+## Corrección de carátula
+La imagen anterior media/este-lado-hacia-el-enemigo-caratula.jpeg se conserva
+como respaldo; cambiar parámetros de caché no había sustituido ese archivo.
+El propietario subió la carátula nueva y se usa directamente su PNG original:
+media/EsteLadoHaciaElEnemigo_Portada.png
+Tamaño: 1405307 bytes. Dimensiones PNG: 740 × 742.
+Blob nuevo: 20704237199990fa4784cb02968dab5a61d06425.
+Blob anterior: 1e6ff2c7da37ad9f2df03e13021c98e79fc031d2.
+
+El archivo nuevo se abrió y se comprobó visualmente contra la imagen aportada
+por el propietario. Se actualizan las tres referencias HTML (portada, Música y
+EPK) y las dos del catálogo (tienda y discografía). El nuevo nombre de archivo
+evita reutilizar la dirección de la imagen anterior en la caché.
+Las dimensiones del HTML corresponden al PNG. No se regenera ni se modifica la
+ilustración. Los precios, el mensaje de preventa y la compra directa se conservan.
+
+Comprobaciones: firma y dimensiones PNG, blobs distintos, cinco referencias al
+archivo presente en la rama, ausencia de rutas anteriores en el HTML/catálogo
+activos y conservación de los demás datos y de los controles de compra.
