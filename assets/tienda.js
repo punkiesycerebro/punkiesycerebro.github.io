@@ -116,8 +116,8 @@
         const index = catalog.indexOf(product);
         const purchase = product.proximamente
           ? '<p class="product-coming-soon">PRÓXIMAMENTE</p>'
-          : `<p class="product-price">${product.preventa === true ? '<span class="product-price-label">PRECIO EN PREVENTA</span>' : ''}${money(product.precio)} <small>COP</small></p><form data-product="${escape(product.id)}"><div class="product-options">${product.tallas.length ? `<label for="size-${seller}-${index}">Talla<select id="size-${seller}-${index}" name="size" required><option value="">Elige tu talla</option>${product.tallas.map(size => `<option value="${escape(size)}">${escape(size)}</option>`).join('')}</select></label>` : ''}<label for="quantity-${seller}-${index}">Cantidad<input id="quantity-${seller}-${index}" name="quantity" type="number" min="1" max="${maxQuantity}" step="1" value="1" required></label></div><button class="btn primary" type="submit">AÑADIR AL CARRITO +</button></form>`;
-        return `<article class="product-card" id="producto-${escape(product.id)}" data-product-card="${escape(product.id)}">${photo(product)}<div class="product-info"><p class="product-category">${product.nuevo === true ? '<span class="product-new-badge">NUEVO DISCO</span>' : escape(product.categoria)}</p><h4>${escape(product.producto)}</h4>${product.descripcion ? `<p class="product-description">${escape(product.descripcion)}</p>` : ''}${purchase}</div></article>`;
+          : `<p class="product-price">${product.preventa === true ? '<span class="product-price-label">PRECIO DE PREVENTA</span>' : ''}${money(product.precio)} <small>COP</small>${product.preventa === true && Number.isSafeInteger(product.precio_regular) && product.precio_regular > product.precio ? `<span class="product-regular-price">Precio regular — ${money(product.precio_regular)} COP</span>` : ''}</p><form data-product="${escape(product.id)}"><div class="product-options">${product.tallas.length ? `<label for="size-${seller}-${index}">Talla<select id="size-${seller}-${index}" name="size" required><option value="">Elige tu talla</option>${product.tallas.map(size => `<option value="${escape(size)}">${escape(size)}</option>`).join('')}</select></label>` : ''}<label for="quantity-${seller}-${index}">Cantidad<input id="quantity-${seller}-${index}" name="quantity" type="number" min="1" max="${maxQuantity}" step="1" value="1" required></label></div><button class="btn primary" type="submit">AÑADIR AL CARRITO +</button></form>`;
+        return `<article class="product-card" id="producto-${escape(product.id)}" data-product-card="${escape(product.id)}">${photo(product)}<div class="product-info"><p class="product-category">${product.nuevo === true ? '<span class="product-new-badge">NUEVO DISCO</span>' : escape(product.categoria)}</p><h4>${escape(product.producto)}</h4>${product.descripcion ? `<p class="product-description">${escape(product.descripcion)}</p>` : ''}${product.preventa === true && product.mensaje_preventa ? `<p class="product-presale-message"><strong>${escape(product.mensaje_preventa)}</strong></p>` : ''}${purchase}</div></article>`;
       }).join('');
     host.innerHTML = [['discos', 'DISCOS'], ['otros', 'DEMÁS ARTÍCULOS'], ['libros', 'LIBROS']].map(([group, title]) => {
       const content = cards('punkies', group);
@@ -140,9 +140,39 @@
       const product = findProduct(node.dataset.productPrice);
       if (product && !product.proximamente) node.textContent = money(product.precio);
     });
-    // El enlace de preventa también funciona si se abre antes de cargar el catálogo.
+    document.querySelectorAll('[data-product-regular-price]').forEach(node => {
+      const product = findProduct(node.dataset.productRegularPrice);
+      const visible = product?.preventa === true && Number.isSafeInteger(product.precio_regular) && product.precio_regular > product.precio;
+      node.parentElement.hidden = !visible;
+      if (visible) node.textContent = money(product.precio_regular);
+    });
+    document.querySelectorAll('[data-product-presale-message]').forEach(node => {
+      const product = findProduct(node.dataset.productPresaleMessage);
+      node.hidden = !(product?.preventa === true && product.mensaje_preventa);
+      if (!node.hidden) node.textContent = product.mensaje_preventa;
+    });
+    document.querySelectorAll('[data-preorder-cart]').forEach(button => {
+      const product = findProduct(button.dataset.preorderCart);
+      button.disabled = !product || !product.preventa || product.proximamente || product.tallas.length > 0;
+    });
+    // Los enlaces directos a una ficha también funcionan durante la carga.
     const linkedProduct = document.getElementById(location.hash.slice(1));
     if (linkedProduct?.matches('.product-card')) linkedProduct.scrollIntoView({ block: 'start' });
+  };
+  const addSelection = (product, quantity, size = '') => {
+    if (!product || product.proximamente || !Number.isInteger(quantity) || quantity < 1 || quantity > maxQuantity || (product.tallas.length ? !product.tallas.includes(size) : size !== '')) return false;
+    activeShop = product.seller === 'jimmy' ? 'jimmy-jazz' : 'tienda';
+    const row = cart.find(item => item.id === product.id && item.size === size);
+    if (row && row.quantity + quantity > maxQuantity) {
+      status(`Puedes añadir hasta ${maxQuantity} unidades por producto y talla. Revisa la cantidad en el carrito.`, false, product.seller);
+      return false;
+    }
+    if (row) row.quantity += quantity;
+    else cart.push({ id: product.id, size, quantity });
+    persist();
+    renderCart();
+    status(`${quantity} × ${product.producto}${size ? ', talla ' + size : ''} añadido al carrito.${storageAvailable ? '' : ' El carrito se conserva solo durante esta visita.'}`, false, product.seller);
+    return true;
   };
   const addProduct = event => {
     const form = event.target.closest('[data-product]');
@@ -150,22 +180,19 @@
     event.preventDefault();
     if (!form.reportValidity()) return;
     const product = findProduct(form.dataset.product);
-    if (!product || product.proximamente) return;
-    activeShop = product.seller === 'jimmy' ? 'jimmy-jazz' : 'tienda';
     const size = form.elements.namedItem('size')?.value || '';
     const quantity = Number(form.elements.namedItem('quantity').value);
-    if (!Number.isInteger(quantity) || quantity < 1 || quantity > maxQuantity || (product.tallas.length && !product.tallas.includes(size))) return;
-    const row = cart.find(item => item.id === product.id && item.size === size);
-    if (row && row.quantity + quantity > maxQuantity) {
-      status(`Puedes añadir hasta ${maxQuantity} unidades por producto y talla. Revisa la cantidad en el carrito.`, false, product.seller);
-      return;
-    }
-    if (row) row.quantity += quantity;
-    else cart.push({ id: product.id, size, quantity });
-    persist();
-    renderCart();
-    status(`${quantity} × ${product.producto}${size ? ', talla ' + size : ''} añadido al carrito.${storageAvailable ? '' : ' El carrito se conserva solo durante esta visita.'}`, false, product.seller);
+    addSelection(product, quantity, size);
   };
+  document.querySelectorAll('[data-preorder-cart]').forEach(button => button.addEventListener('click', () => {
+    if (!loaded) return;
+    const product = findProduct(button.dataset.preorderCart);
+    if (!product || !product.preventa || product.proximamente || product.tallas.length) return;
+    const added = addSelection(product, 1);
+    opener = button;
+    if (!dialog.open) dialog.showModal();
+    status(added ? 'Una copia en preventa añadida al carrito. Precio: ' + money(product.precio) + ' COP.' : 'Ya tienes la cantidad máxima de este producto. Puedes ajustarla en el carrito.', true);
+  }));
   host.addEventListener('submit', addProduct);
   jimmyHost?.addEventListener('submit', addProduct);
   document.querySelectorAll('[data-open-cart]').forEach(button => button.addEventListener('click', () => {
