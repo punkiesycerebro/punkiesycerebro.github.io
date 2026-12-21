@@ -170,9 +170,9 @@ artículos y los pedidos de Jimmy conservan su catálogo y destinatario.
 No se han añadido fechas de entrega, descuentos ni condiciones sin confirmar.
 
 La portada muestra preventa y precio a la izquierda del video y la carátula a
-la derecha. Sus botones usan la misma clase btn primary de la tienda y enlazan
-a #producto-este-lado-hacia-el-enemigo-2026. Cada tarjeta recibe un ID estable
-producto-ID y puede abrirse directamente con un enlace. Si el catálogo aún no
+la derecha. Sus botones usan la misma clase btn primary de la tienda, añaden una copia y
+abren directamente el carrito. Cada tarjeta recibe un ID estable
+producto-ID y puede abrirse directamente con un enlace. Los enlaces antiguos a una ficha siguen funcionando; si el catálogo aún no
 se cargó al llegar, renderShop desplaza a la tarjeta al terminar.
 Los precios visibles con data-product-price se actualizan desde el catálogo,
 la misma fuente que usa el carrito para calcular los totales.
@@ -188,3 +188,30 @@ mensaje conserva solo su subtotal. Son pruebas en memoria, sin envío de pedidos
 Sin navegador disponible para revisión visual; sintaxis JS, JSON, IDs, imágenes
 y CSS comprobados. La carátula del repositorio se inspeccionó y coincide con la
 aportada por el propietario.
+
+## Precio regular, mensaje y compra directa de preventa
+
+El precio de compra sigue siendo precio=40000 COP. precio_regular=60000 se muestra
+solo como referencia cuando hay preventa y es mayor que el precio vigente.
+mensaje_preventa contiene «¡Reserva tu copia y prepárate para el ataque!».
+Ambos se muestran en la portada y en la tarjeta del disco y están disponibles en
+Pages CMS. La etiqueta ahora dice PRECIO DE PREVENTA.
+
+Los dos botones COMPRAR EN PREVENTA usan data-preorder-cart con el ID del álbum.
+Permanecen deshabilitados hasta cargar el catálogo; al pulsar se añade una unidad
+y se abre el modal, conservando el resto del pedido. Si el disco ya está en el
+carrito se suma una unidad, respetando el máximo de 99. No se navega a la tienda
+ni se abre o envía WhatsApp automáticamente. El checkout posterior conserva
+los destinatarios actuales por vendedor.
+El flujo reutiliza addSelection tanto para formularios normales como para la
+compra de preventa, con validación de cantidades, tallas y disponibilidad.
+
+La carátula oficial se referencia con la misma versión nueva en portada,
+sección Música, tarjeta, discografía y EPK. Se conserva el archivo original de
+alta resolución que coincide con el aportado por el propietario.
+
+Validación con el script real y DOM simulado: referencia de 60000 y compra por
+40000; mensaje de preventa; clic directo al carrito con una copia añadida y sin
+desplazamiento a tienda; máximo 99; tallas obligatorias de artículos normales;
+pedidos mixtos separados por vendedor; recálculo desde el catálogo y protección
+del botón cuando finaliza la preventa. No se enviaron pedidos reales.
