@@ -132,8 +132,14 @@ content:
     - name: preventa
       label: Precio de preventa
       type: boolean
+    - name: mensaje_preventa
+      label: Mensaje de preventa
+      type: text
     - name: precio
       label: Precio en COP (solo números, sin puntos)
+      type: number
+    - name: precio_regular
+      label: Precio regular en COP (referencia de preventa)
       type: number
     - name: imagen
       label: Foto del producto

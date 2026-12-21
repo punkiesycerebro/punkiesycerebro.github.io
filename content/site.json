@@ -20,9 +20,11 @@
       "categoria": "Disco",
       "proximamente": false,
       "precio": 40000,
-      "imagen": "media/este-lado-hacia-el-enemigo-caratula.jpeg?v=preventa-2026",
+      "imagen": "media/este-lado-hacia-el-enemigo-caratula.jpeg?v=preventa-2026-2",
       "tallas": [],
-      "preventa": true
+      "preventa": true,
+      "precio_regular": 60000,
+      "mensaje_preventa": "¡Reserva tu copia y prepárate para el ataque!"
     },
     {
       "id": "cd-cualquier-parecido-2018",
@@ -576,7 +578,7 @@
     {
       "titulo": "Este lado hacia el enemigo",
       "anio": "2026",
-      "imagen": "media/este-lado-hacia-el-enemigo-caratula.jpeg",
+      "imagen": "media/este-lado-hacia-el-enemigo-caratula.jpeg?v=preventa-2026-2",
       "tipo": "proximamente",
       "enlace": ""
     }
