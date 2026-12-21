@@ -62,3 +62,15 @@ movimiento y datos; ausencia de canvas; requestAnimationFrame alternativo;
 rechazo tardío de un intento anterior; dibujado del fondo con proporción
 conservada, frecuencia limitada, pausa en pestaña oculta y recuperación de fotos.
 Pendiente revisión visual y auditiva del MP4 en un navegador real.
+
+## Preventa en la franja
+
+Se incorpora la propuesta aprobada: PREVENTA, título del álbum, Edición 2026,
+40000 COP y botón COMPRAR EN PREVENTA a la izquierda; video completo en el centro
+y carátula oficial a la derecha. El botón comparte diseño con los de la tienda
+y abre la tarjeta del disco, donde se selecciona cantidad y se añade al carrito.
+Hasta 900 px, el video ocupa la primera fila y la oferta y carátula quedan debajo.
+Hasta 600 px se prioriza la oferta bajo el video y se omite la carátula decorativa
+duplicada; la imagen del producto sigue visible en la tienda.
+El fondo desenfocado, el audio, los controles y la alternativa con las cuatro
+fotografías conservan su funcionamiento. No se modifica el archivo PROMO.mp4.
