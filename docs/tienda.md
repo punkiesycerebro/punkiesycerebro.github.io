@@ -156,3 +156,35 @@ Los tres productos pertenecen al catálogo de Jimmy y sus pedidos se dirigen a
 su WhatsApp, incluso el modelo de Punkies y Cerebro. El catálogo suma 27 libros,
 21 discos y tres memorias USB. Las pruebas verifican grupo, orden, precio y
 presencia de las tres variantes en el pedido de Jimmy, sin mezclarlas con Punkies.
+
+## Preventa — Este lado hacia el enemigo, edición 2026
+
+El disco conserva su ID este-lado-hacia-el-enemigo-2026 y pasa de próximamente
+a comprable: proximamente=false, preventa=true y precio=40000 COP.
+La descripción es «Edición 2026.» y la carátula oficial de alta resolución
+se reutiliza con una nueva versión de URL para renovar la caché de la imagen.
+
+La tarjeta muestra PRECIO EN PREVENTA, cantidad y AÑADIR AL CARRITO +.
+El pedido de WhatsApp añade PREVENTA junto al nombre del disco. Los demás
+artículos y los pedidos de Jimmy conservan su catálogo y destinatario.
+No se han añadido fechas de entrega, descuentos ni condiciones sin confirmar.
+
+La portada muestra preventa y precio a la izquierda del video y la carátula a
+la derecha. Sus botones usan la misma clase btn primary de la tienda y enlazan
+a #producto-este-lado-hacia-el-enemigo-2026. Cada tarjeta recibe un ID estable
+producto-ID y puede abrirse directamente con un enlace. Si el catálogo aún no
+se cargó al llegar, renderShop desplaza a la tarjeta al terminar.
+Los precios visibles con data-product-price se actualizan desde el catálogo,
+la misma fuente que usa el carrito para calcular los totales.
+El campo preventa se puede activar desde Pages CMS en Tienda.
+
+Validación de esta versión con el script real y DOM simulado: compra del disco,
+edición y precio visibles, enlace directo durante la carga, sincronización de
+precios de portada, dos unidades por 80000 COP, pedido mixto separado por vendedor,
+recalcular precios al refrescar catálogo y rechazo de cantidad inválida.
+Una compra de dos discos de preventa y un CD 2018 suma 130000 COP para Punkies;
+al añadir un disco de Jimmy por 20000 COP, el total general es 150000 COP y cada
+mensaje conserva solo su subtotal. Son pruebas en memoria, sin envío de pedidos.
+Sin navegador disponible para revisión visual; sintaxis JS, JSON, IDs, imágenes
+y CSS comprobados. La carátula del repositorio se inspeccionó y coincide con la
+aportada por el propietario.
