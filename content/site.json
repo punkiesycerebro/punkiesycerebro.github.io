@@ -15,13 +15,14 @@
   "tienda": [
     {
       "id": "este-lado-hacia-el-enemigo-2026",
-      "producto": "Este lado hacia el enemigo · 2026",
-      "descripcion": "",
+      "producto": "Este lado hacia el enemigo",
+      "descripcion": "Edición 2026.",
       "categoria": "Disco",
-      "proximamente": true,
-      "precio": null,
-      "imagen": "media/este-lado-hacia-el-enemigo-caratula.jpeg",
-      "tallas": []
+      "proximamente": false,
+      "precio": 40000,
+      "imagen": "media/este-lado-hacia-el-enemigo-caratula.jpeg?v=preventa-2026",
+      "tallas": [],
+      "preventa": true
     },
     {
       "id": "cd-cualquier-parecido-2018",
