@@ -217,14 +217,21 @@ pedidos mixtos separados por vendedor; recálculo desde el catálogo y protecci�
 del botón cuando finaliza la preventa. No se enviaron pedidos reales.
 
 ## Corrección de carátula
-El propietario confirmó que media/este-lado-hacia-el-enemigo-caratula.jpeg sigue
-siendo la versión anterior. Cambiar parámetros de caché no sustituye esa imagen.
-Esta rama prepara un archivo independiente para la nueva carátula y actualiza
-sus cinco usos: portada, Música, tienda, discografía y EPK.
+La imagen anterior media/este-lado-hacia-el-enemigo-caratula.jpeg se conserva
+como respaldo; cambiar parámetros de caché no había sustituido ese archivo.
+El propietario subió la carátula nueva y se usa directamente su PNG original:
+media/EsteLadoHaciaElEnemigo_Portada.png
+Tamaño: 1405307 bytes. Dimensiones PNG: 740 × 742.
+Blob nuevo: 20704237199990fa4784cb02968dab5a61d06425.
+Blob anterior: 1e6ff2c7da37ad9f2df03e13021c98e79fc031d2.
 
-PENDIENTE: el propietario debe subir el archivo original nuevo a esta rama.
-La ruta prevista es media/este-lado-hacia-el-enemigo-caratula-nueva.jpeg; si lo sube con otro nombre
-o extensión, ajustar ambas referencias de catálogo y las tres del HTML.
-Verificar que el blob sea diferente al anterior y que la imagen corresponda
-visualmente con la nueva carátula antes de fusionar y publicar. Mantener la
-imagen anterior intacta como respaldo. Los precios y el carrito se conservan.
+El archivo nuevo se abrió y se comprobó visualmente contra la imagen aportada
+por el propietario. Se actualizan las tres referencias HTML (portada, Música y
+EPK) y las dos del catálogo (tienda y discografía). El nuevo nombre de archivo
+evita reutilizar la dirección de la imagen anterior en la caché.
+Las dimensiones del HTML corresponden al PNG. No se regenera ni se modifica la
+ilustración. Los precios, el mensaje de preventa y la compra directa se conservan.
+
+Comprobaciones: firma y dimensiones PNG, blobs distintos, cinco referencias al
+archivo presente en la rama, ausencia de rutas anteriores en el HTML/catálogo
+activos y conservación de los demás datos y de los controles de compra.
