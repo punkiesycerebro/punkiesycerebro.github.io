@@ -492,7 +492,7 @@ main .hero-actions .hero-channels .btn { width: 100%; min-width: 0; padding-inli
 }
 
 /* Preventa del disco junto al video, con los botones compartidos con la tienda. */
-.promo-stage { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap: clamp(18px,3vw,56px); height: clamp(480px,42vw,700px); padding-inline: clamp(24px,5vw,96px); }
+.promo-stage { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap: clamp(18px,3vw,56px); height: clamp(600px,47vw,780px); padding-inline: clamp(24px,5vw,96px); }
 .promo-stage > video { min-width: 0; min-height: 0; justify-self: center; }
 .promo-offer, .promo-cover { position: relative; z-index: 2; min-width: 0; }
 .promo-offer { width: 100%; max-width: 460px; justify-self: center; }
@@ -519,3 +519,9 @@ main .hero-actions .hero-channels .btn { width: 100%; min-width: 0; padding-inli
   .promo-offer h2 { font-size: 34px; line-height: 1.2; }
   .promo-cover { display: none; }
 }
+
+.promo-price { margin-bottom: 8px; }
+.promo-price-label { display: block; margin-bottom: 6px; font: 400 16px/1.4 var(--display); letter-spacing: .7px; }
+.promo-regular-price { margin: 0 0 16px; color: #c8c8c8; font-size: 15px; line-height: 1.5; }
+.promo-reserve { margin: 0 0 20px; color: #fff; font-size: 15px; line-height: 1.6; font-weight: 700; }
+[data-preorder-cart]:disabled { opacity: .55; cursor: not-allowed; }
