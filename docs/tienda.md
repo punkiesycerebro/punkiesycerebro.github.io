@@ -256,14 +256,16 @@ La tienda de Punkies tiene seis productos; las demás fichas y toda la tienda
 de Jimmy conservan sus datos. «Vinilo · LP» se agrupa en DISCOS con el clasificador
 existente, sin cambiar la lógica del carrito.
 La carátula del CD conserva media/EsteLadoHaciaElEnemigo_Portada.png.
-PENDIENTE: subir y verificar la imagen original nueva del LP. Ruta preparada:
-media/EsteLadoHaciaElEnemigo_LP.png. Ajustar esa ruta si el propietario la sube
-con otro nombre o extensión y no publicar hasta incorporar la imagen.
+El propietario subió la foto original del LP: media/Vinilo_LP.png.
+Se abrió y se comparó visualmente con la imagen aportada; PNG de 1585×992,
+2749512 bytes y blob 57086af84d0364997f9eb61c8f11595300af1314.
+La misma imagen se usa en la galería de portada y en su ficha de tienda.
+El orden verificado en el catálogo es CD 2026, LP 2026 y CD 2018.
 
 Validación con el script real y DOM simulado: cuatro botones directos, precios
 sincronizados de ambos formatos, grupo Discos, dos productos distintos en el
 pedido, total de 140000, aumento independiente de LP a dos unidades (240000),
 cantidades inválidas, recuperación del carrito y separación de un pedido mixto
 con Jimmy (240000 Punkies + 40000 Jimmy = 280000 COP).
-No se enviaron pedidos. Pendiente comprobación de la imagen del LP y revisión
-visual en navegador, no disponible en esta tarea.
+No se enviaron pedidos. La imagen del LP se abrió y verificó; sigue pendiente la
+revisión visual de la página en navegador, no disponible en esta tarea.
