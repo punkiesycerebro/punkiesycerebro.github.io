@@ -81,3 +81,19 @@ La portada y la ficha incluyen «¡Reserva tu copia y prepárate para el ataque!
 El precio regular y ese mensaje se actualizan desde el catálogo. En escritorio
 se amplía la altura de la franja para acomodar los dos precios y la llamada a
 reservar; la disposición móvil sigue colocando la oferta debajo del video.
+
+## Dos formatos: CD y LP
+
+La oferta de la izquierda presenta dos tarjetas: CD por 40000 COP (regular 60000)
+y LP · VINILO por 100000 COP (regular 120000). Los botones COMPRAR CD y RESERVAR LP
+añaden el formato elegido y abren el carrito. El mensaje de reserva se conserva
+debajo de ambas opciones. La sección Música también distingue los dos formatos.
+A la derecha se muestran a la vez la carátula del CD arriba y la foto de funda y
+vinilo del LP debajo, con etiquetas claras. El video central y su sonido mantienen
+su comportamiento.
+
+Hasta 1200 px el video ocupa la primera fila y debajo quedan oferta y galería;
+hasta 700 px se apilan video, oferta y galería, manteniendo ambas imágenes
+visibles. Hasta 400 px los botones y precios se apilan para facilitar la lectura.
+PENDIENTE: imagen original del LP antes de activar esta versión. No reutilizar
+la carátula del CD ni una maqueta generada como sustituto del archivo aportado.
