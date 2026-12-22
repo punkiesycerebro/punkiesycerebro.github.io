@@ -191,7 +191,7 @@ siendo la versión anterior; ver la corrección de carátula.
 
 ## Precio regular, mensaje y compra directa de preventa
 
-El precio de compra sigue siendo precio=40000 COP. precio_regular=60000 se muestra
+El precio de compra del CD sigue siendo precio=40000 COP. precio_regular=60000 se muestra
 solo como referencia cuando hay preventa y es mayor que el precio vigente.
 mensaje_preventa contiene «¡Reserva tu copia y prepárate para el ataque!».
 Ambos se muestran en la portada y en la tarjeta del disco y están disponibles en
@@ -235,3 +235,35 @@ ilustración. Los precios, el mensaje de preventa y la compra directa se conserv
 Comprobaciones: firma y dimensiones PNG, blobs distintos, cinco referencias al
 archivo presente en la rama, ausencia de rutas anteriores en el HTML/catálogo
 activos y conservación de los demás datos y de los controles de compra.
+
+## Preventa simultánea de CD y LP
+
+El CD conserva el ID este-lado-hacia-el-enemigo-2026, ahora identificado como
+«CD — Este lado hacia el enemigo», por 40000 COP y referencia regular de 60000.
+Se añade el producto independiente lp-este-lado-hacia-el-enemigo-2026,
+«LP — Este lado hacia el enemigo», categoría «Vinilo · LP», por 100000 COP y
+referencia regular de 120000. Ambos son edición 2026 y usan el vendedor Punkies
+y Cerebro. No se han añadido fecha de entrega ni especificaciones no confirmadas.
+
+La portada y la sección Música presentan CD y LP con importes y botones propios.
+Cada botón añade una unidad de su formato y abre el carrito. Los IDs permiten
+comprar los dos juntos, cambiar cantidades de forma independiente y recuperar
+la selección al volver. El mensaje de WhatsApp identifica CD y LP en líneas
+distintas. Solo se calculan los precios de preventa: CD + LP = 140000 COP;
+CD + dos LP = 240000 COP. El precio regular no se usa en el total.
+
+La tienda de Punkies tiene seis productos; las demás fichas y toda la tienda
+de Jimmy conservan sus datos. «Vinilo · LP» se agrupa en DISCOS con el clasificador
+existente, sin cambiar la lógica del carrito.
+La carátula del CD conserva media/EsteLadoHaciaElEnemigo_Portada.png.
+PENDIENTE: subir y verificar la imagen original nueva del LP. Ruta preparada:
+media/EsteLadoHaciaElEnemigo_LP.png. Ajustar esa ruta si el propietario la sube
+con otro nombre o extensión y no publicar hasta incorporar la imagen.
+
+Validación con el script real y DOM simulado: cuatro botones directos, precios
+sincronizados de ambos formatos, grupo Discos, dos productos distintos en el
+pedido, total de 140000, aumento independiente de LP a dos unidades (240000),
+cantidades inválidas, recuperación del carrito y separación de un pedido mixto
+con Jimmy (240000 Punkies + 40000 Jimmy = 280000 COP).
+No se enviaron pedidos. Pendiente comprobación de la imagen del LP y revisión
+visual en navegador, no disponible en esta tarea.
