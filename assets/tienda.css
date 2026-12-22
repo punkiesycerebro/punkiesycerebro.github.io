@@ -104,3 +104,6 @@ body:has(#cart-dialog[open]) { overflow: hidden; }
 
 .product-price .product-regular-price { display: block; margin-top: 10px; color: var(--muted); font: 13px/1.6 Arial,sans-serif; }
 .product-presale-message { margin: 0 0 16px; color: #fff !important; font-size: 14px; line-height: 1.6; }
+
+/* Mantener transparente el fondo de la foto recortada del LP. */
+.product-card[data-product-card="lp-este-lado-hacia-el-enemigo-2026"] > img { background: transparent; }

@@ -545,3 +545,6 @@ main .hero-actions .hero-channels .btn { width: 100%; min-width: 0; padding-inli
   .promo-purchase-formats, .album-format-options { grid-template-columns: minmax(0,1fr); }
   .promo-option-price { font-size: 34px; }
 }
+
+/* El recorte del LP se integra directamente con el fondo de la portada. */
+.promo-lp-image img { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
