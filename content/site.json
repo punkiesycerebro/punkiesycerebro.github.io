@@ -15,15 +15,28 @@
   "tienda": [
     {
       "id": "este-lado-hacia-el-enemigo-2026",
-      "producto": "Este lado hacia el enemigo",
+      "producto": "CD — Este lado hacia el enemigo",
       "descripcion": "Edición 2026.",
-      "categoria": "Disco",
+      "categoria": "CD · 2026",
       "proximamente": false,
       "precio": 40000,
       "imagen": "media/EsteLadoHaciaElEnemigo_Portada.png",
       "tallas": [],
       "preventa": true,
       "precio_regular": 60000,
+      "mensaje_preventa": "¡Reserva tu copia y prepárate para el ataque!"
+    },
+    {
+      "id": "lp-este-lado-hacia-el-enemigo-2026",
+      "producto": "LP — Este lado hacia el enemigo",
+      "descripcion": "Edición 2026. Formato LP en vinilo.",
+      "categoria": "Vinilo · LP",
+      "proximamente": false,
+      "precio": 100000,
+      "imagen": "media/Vinilo_LP.png",
+      "tallas": [],
+      "preventa": true,
+      "precio_regular": 120000,
       "mensaje_preventa": "¡Reserva tu copia y prepárate para el ataque!"
     },
     {

@@ -491,37 +491,57 @@ main .hero-actions .hero-channels .btn { width: 100%; min-width: 0; padding-inli
   .promo-stage .promo-sound { top: 10px; right: 10px; max-width: calc(100% - 20px); padding: 8px 10px; font-size: 13px; }
 }
 
-/* Preventa del disco junto al video, con los botones compartidos con la tienda. */
-.promo-stage { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap: clamp(18px,3vw,56px); height: clamp(600px,47vw,780px); padding-inline: clamp(24px,5vw,96px); }
+/* Dos formatos de preventa junto al video. */
+.promo-stage { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap: clamp(18px,2.6vw,48px); height: clamp(680px,50vw,900px); padding-inline: clamp(24px,4vw,78px); }
 .promo-stage > video { min-width: 0; min-height: 0; justify-self: center; }
 .promo-offer, .promo-cover { position: relative; z-index: 2; min-width: 0; }
-.promo-offer { width: 100%; max-width: 460px; justify-self: center; }
+.promo-offer { width: 100%; max-width: 500px; justify-self: center; }
 .promo-presale-label { display: inline-block; margin: 0 0 18px; padding: 6px 14px; background: var(--red); font: 400 clamp(18px,2vw,28px)/1.3 var(--display); letter-spacing: 1.4px; }
 .promo-offer h2 { margin: 0 0 14px; font-size: clamp(34px,3.8vw,68px); line-height: 1.08; letter-spacing: .5px; }
-.promo-edition { margin: 0 0 10px; color: #d0d0d0; font-size: 14px; }
-.promo-price { margin: 0 0 24px; color: #fff; font: 400 clamp(36px,4vw,64px)/1.2 var(--display); }
-.promo-price small { font: 400 16px/1.4 var(--display); }
-.promo-offer .promo-buy { width: 100%; max-width: 340px; font-size: clamp(17px,1.4vw,20px); }
-.promo-cover { width: 100%; max-width: 380px; margin: 0; justify-self: center; }
-.promo-cover img { width: 100%; height: auto; border: 1px solid #4b443d; border-radius: 4px; box-shadow: 0 8px 35px #0008; }
-@media (max-width:900px) {
-  .promo-stage { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-areas: "video video" "offer cover"; height: auto; gap: 28px 24px; padding: 0 6% 32px; }
+.promo-edition { margin: 0 0 18px; color: #d0d0d0; font-size: 14px; }
+.promo-purchase-formats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.promo-format-option { display: flex; flex-direction: column; min-width: 0; padding: 14px; border: 1px solid #777; border-radius: 5px; background: #080808b8; }
+.promo-format-option h3 { margin: 0 0 10px; font-size: clamp(22px,2.1vw,32px); line-height: 1.3; letter-spacing: .4px; }
+.promo-option-label { margin: 0 0 8px; font-size: 12px; }
+.promo-option-price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 5px; margin: 0 0 10px; font: 400 clamp(26px,2.4vw,38px)/1.25 var(--display); }
+.promo-option-price small { font: 400 12px/1.5 var(--display); }
+.promo-option-regular { margin: 0 0 16px; color: #c8c8c8; font-size: 12px; line-height: 1.6; }
+.promo-offer .promo-buy { width: 100%; margin-top: auto; padding-inline: 8px; font-size: clamp(14px,1.2vw,18px); line-height: 1.4; }
+.promo-reserve { margin: 18px 0 0; color: #fff; font-size: 15px; line-height: 1.6; font-weight: 700; }
+.promo-format-gallery { display: grid; gap: 22px; width: 100%; max-width: 460px; margin: 0; justify-self: center; }
+.promo-format-image { min-width: 0; margin: 0; }
+.promo-format-image figcaption { display: table; margin: 0 0 10px; padding: 4px 12px; background: var(--red); color: #fff; font: 400 21px/1.3 var(--display); letter-spacing: .6px; }
+.promo-format-image img { display: block; width: 100%; height: auto; border: 1px solid #4b443d; border-radius: 4px; box-shadow: 0 8px 35px #0008; }
+.promo-cd-image { width: min(100%,220px); justify-self: center; }
+.promo-lp-image { width: 100%; }
+.album-format-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-top: 24px; }
+.album-format-option { display: flex; flex-direction: column; min-width: 0; padding: 16px; border: 1px solid #444; border-radius: 4px; background: #080808; }
+.album-format-option h3 { margin: 0 0 12px; font-size: 25px; }
+.album-format-option .release { font-size: 16px; }
+.album-format-option .btn { margin-top: auto; padding-inline: 10px; font-size: 16px; }
+.promo-regular-price { margin: 0 0 16px; color: #c8c8c8; font-size: 15px; line-height: 1.5; }
+[data-preorder-cart]:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width:1200px) {
+  .promo-stage { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-areas: "video video" "offer cover"; height: auto; gap: 28px 24px; padding: 0 5% 32px; }
   .promo-stage > video { grid-area: video; height: min(70vh,610px); height: min(70svh,610px); }
   .promo-offer { grid-area: offer; }
-  .promo-cover { grid-area: cover; max-width: 300px; }
-  .promo-offer h2 { font-size: clamp(30px,4.8vw,42px); }
-  .promo-price { font-size: 42px; }
+  .promo-cover { grid-area: cover; }
+  .promo-offer h2 { font-size: clamp(32px,4vw,48px); }
+  .promo-cd-image { max-width: 180px; }
 }
-@media (max-width:600px) {
-  .promo-stage { grid-template-columns: minmax(0,1fr); grid-template-areas: "video" "offer"; gap: 24px; }
-  .promo-offer { max-width: 400px; text-align: center; }
+@media (max-width:700px) {
+  .promo-stage { grid-template-columns: minmax(0,1fr); grid-template-areas: "video" "offer" "cover"; gap: 28px; }
+  .promo-offer { text-align: center; }
   .promo-offer h2 br { display: none; }
   .promo-offer h2 { font-size: 34px; line-height: 1.2; }
-  .promo-cover { display: none; }
+  .promo-format-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 14px; }
+  .promo-cd-image { width: 100%; max-width: none; }
+  .promo-format-image figcaption { margin-inline: auto; font-size: 18px; }
+  .promo-format-option { padding: 12px; }
+  .promo-format-option h3 { font-size: 24px; }
+  .promo-option-price { justify-content: center; font-size: 29px; }
 }
-
-.promo-price { margin-bottom: 8px; }
-.promo-price-label { display: block; margin-bottom: 6px; font: 400 16px/1.4 var(--display); letter-spacing: .7px; }
-.promo-regular-price { margin: 0 0 16px; color: #c8c8c8; font-size: 15px; line-height: 1.5; }
-.promo-reserve { margin: 0 0 20px; color: #fff; font-size: 15px; line-height: 1.6; font-weight: 700; }
-[data-preorder-cart]:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width:400px) {
+  .promo-purchase-formats, .album-format-options { grid-template-columns: minmax(0,1fr); }
+  .promo-option-price { font-size: 34px; }
+}
