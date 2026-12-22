@@ -95,5 +95,6 @@ su comportamiento.
 Hasta 1200 px el video ocupa la primera fila y debajo quedan oferta y galería;
 hasta 700 px se apilan video, oferta y galería, manteniendo ambas imágenes
 visibles. Hasta 400 px los botones y precios se apilan para facilitar la lectura.
-PENDIENTE: imagen original del LP antes de activar esta versión. No reutilizar
-la carátula del CD ni una maqueta generada como sustituto del archivo aportado.
+La foto original del LP es media/Vinilo_LP.png, subida por el propietario y
+verificada visualmente. Se muestra junto a la carátula original del CD; ninguna
+de las dos se sustituye por una maqueta generada.
