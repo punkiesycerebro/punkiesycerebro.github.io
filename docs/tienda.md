@@ -269,3 +269,17 @@ cantidades inválidas, recuperación del carrito y separación de un pedido mixt
 con Jimmy (240000 Punkies + 40000 Jimmy = 280000 COP).
 No se enviaron pedidos. La imagen del LP se abrió y verificó; sigue pendiente la
 revisión visual de la página en navegador, no disponible en esta tarea.
+
+## LP sin fondo blanco
+A petición del propietario se preparó una versión de la foto del LP con fondo
+transparente mediante la herramienta de edición de imágenes. Se revisó
+visualmente el recorte de la funda y el vinilo. Archivo de uso en portada y tienda:
+media/Vinilo_LP_sin_fondo.png (1586×992, PNG RGBA).
+El original media/Vinilo_LP.png se conserva intacto como respaldo.
+En portada se quitan el borde y la sombra rectangular de esta imagen; en tienda
+se elimina el fondo claro del elemento img de la ficha del LP.
+Las comprobaciones incluyen firma PNG y canal RGBA, preservación de archivos
+originales al crear el árbol Git, las dos referencias al nuevo recurso y que
+el catálogo solo cambia en el campo imagen del LP. Sin cambios de precios,
+productos, orden del catálogo o lógica de compra. No hubo navegador disponible
+para revisar el resultado dentro de la página.
